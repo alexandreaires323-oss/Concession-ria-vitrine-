@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors - Concessionária de Carros de Luxo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 1);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #f0f0f0;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: #000;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+        }
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Cars Section */
+        .cars {
+            padding: 5rem 2rem;
+            background-color: #111;
+        }
+        .cars h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .cars h2.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .car-card {
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .car-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .car-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .car-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .car-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .car-price {
+            font-size: 1.2rem;
+            color: #feca57;
+            margin-bottom: 1rem;
+        }
+        .car-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .car-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .car-btn-primary {
+            background: #ff6b6b;
+            color: #fff;
+        }
+        .car-btn-primary:hover {
+            background: #e55a5a;
+        }
+        .car-btn-secondary {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+        }
+        .car-btn-secondary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer p {
+            margin-bottom: 1rem;
+        }
+        footer a {
+            color: #feca57;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            nav ul {
+                gap: 1rem;
+            }
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Elite Motors</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#estoque">Estoque</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Tecnologia. Potência. Exclusividade.</h1>
+            <p>Os carros mais desejados do mundo em um só lugar.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToEstoque()">Ver Estoque</button>
+                <a href="https://wa.me/5598985943214?text=Olá, tenho interesse em conhecer mais sobre a Elite Motors." class="btn btn-secondary">Falar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="estoque" class="cars">
+        <h2>Estoque</h2>
+        <div class="cars-grid">
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Toyota Supra Laranja</h3>
+                    <p class="car-price">R$ 1.000.000</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Toyota Supra Laranja', '1000000')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Toyota Supra Laranja', '1000000')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Ferrari Vermelha</h3>
+                    <p class="car-price">R$ 1.500.000</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Ferrari Vermelha', '1500000')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Ferrari Vermelha', '1500000')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Hilux Branca</h3>
+                    <p class="car-price">R$ 344.400</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Hilux Branca', '344400')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Hilux Branca', '344400')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Ram Preta</h3>
+                    <p class="car-price">R$ 199.990</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Ram Preta', '199990')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Ram Preta', '199990')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Camaro Amarelo</h3>
+                    <p class="car-price">R$ 560.000</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Camaro Amarelo', '560000')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Camaro Amarelo', '560000')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">Lamborghini Preta</h3>
+                    <p class="car-price">R$ 2.500.000</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('Lamborghini Preta', '2500000')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('Lamborghini Preta', '2500000')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image" style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="car-info">
+                    <h3 class="car-name">BMW Preta</h3>
+                    <p class="car-price">R$ 859.950</p>
+                    <div class="car-buttons">
+                        <button class="car-btn car-btn-primary" onclick="comprarAgora('BMW Preta', '859950')">Comprar Agora</button>
+                        <button class="car-btn car-btn-secondary" onclick="falarWhatsApp('BMW Preta', '859950')">Falar no WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <p>Elite Motors</p>
+        <p><a href="https://wa.me/5598985943214?text=Olá, gostaria de mais informações sobre a Elite Motors." target="_blank">Falar no WhatsApp</a></p>
+        <p>&copy; 2026 Elite Motors. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Scroll to Estoque
+        function scrollToEstoque() {
+            document.getElementById('estoque').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.car-card, .cars h2').forEach(el => observer.observe(el));
+
+        // WhatsApp functions
+        function falarWhatsApp(nome, preco) {
+            const mensagem = `Olá, tenho interesse no ${nome} no valor de R$ ${preco}. Poderia me enviar mais informações?`;
+            const url = `https://wa.me/5598985943214?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        function comprarAgora(nome, preco) {
+            // Simula compra - pode ser expandido para um formulário ou redirecionamento
+            alert(`Iniciando compra para ${nome} por R$ ${preco}. Em breve, entraremos em contato!`);
+        }
+    </script>
+</body>
+</html>
